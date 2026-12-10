@@ -1,0 +1,145 @@
+first kernel start s 31.500213422
+{
+ "seg": "tp_emul_16m",
+ "n": 5928,
+ "aligned": 1.0,
+ "AR_dur_us_p50": 768.5630000000001,
+ "period_us_p50": 3289.131,
+ "arrival_spread_us p50/p90": [
+  148.5915,
+  154.70620000000002
+ ],
+ "end_spread_us p50/p90": [
+  124.98750000000001,
+  128.7152
+ ],
+ "spread/AR_dur": 0.1933233058004898,
+ "mean early wait per rank": [
+  0.1,
+  53.8,
+  147.6,
+  67.0
+ ],
+ "mean end offset per rank": [
+  124.9,
+  87.5,
+  0.0,
+  78.8
+ ],
+ "mean AR dur per rank": [
+  753.9,
+  770.3,
+  776.5,
+  774.8
+ ],
+ "corr(early, own dur) per rank": [
+  0.18,
+  0.6,
+  0.86,
+  0.63
+ ],
+ "slope dDur/dEarly per rank": [
+  0.44,
+  0.99,
+  0.97,
+  0.79
+ ],
+ "last arriver == last ender": 0.9986504723346828,
+ "first arriver == first ender": 0.992914979757085
+}
+{
+ "seg": "tp_emul_1m",
+ "n": 7399,
+ "aligned": 1.0,
+ "AR_dur_us_p50": 109.24125,
+ "period_us_p50": 2631.649,
+ "arrival_spread_us p50/p90": [
+  27.569,
+  35.5334
+ ],
+ "end_spread_us p50/p90": [
+  6.245,
+  7.581
+ ],
+ "spread/AR_dur": 0.2529453844693928,
+ "mean early wait per rank": [
+  0.2,
+  15.2,
+  28.4,
+  22.7
+ ],
+ "mean end offset per rank": [
+  5.9,
+  5.8,
+  0.0,
+  4.1
+ ],
+ "mean AR dur per rank": [
+  95.3,
+  110.2,
+  117.6,
+  116.0
+ ],
+ "corr(early, own dur) per rank": [
+  0.98,
+  0.98,
+  0.99,
+  0.99
+ ],
+ "slope dDur/dEarly per rank": [
+  1.0,
+  0.99,
+  1.0,
+  0.99
+ ],
+ "last arriver == last ender": 0.5231788079470199,
+ "first arriver == first ender": 0.9768887687525342
+}
+{
+ "seg": "tp_emul_skew",
+ "n": 5526,
+ "aligned": 0.999,
+ "AR_dur_us_p50": 897.94925,
+ "period_us_p50": 3564.3,
+ "arrival_spread_us p50/p90": [
+  307.00199999999995,
+  321.11199999999997
+ ],
+ "end_spread_us p50/p90": [
+  119.6565,
+  123.00450000000001
+ ],
+ "spread/AR_dur": 0.34200567079876987,
+ "mean early wait per rank": [
+  306.3,
+  256.7,
+  218.9,
+  0.0
+ ],
+ "mean end offset per rank": [
+  99.6,
+  61.1,
+  0.0,
+  119.4
+ ],
+ "mean AR dur per rank": [
+  1038.4,
+  950.3,
+  851.4,
+  751.9
+ ],
+ "corr(early, own dur) per rank": [
+  0.69,
+  0.69,
+  0.72,
+  -0.0
+ ],
+ "slope dDur/dEarly per rank": [
+  0.87,
+  0.87,
+  0.89,
+  -0.13
+ ],
+ "last arriver == last ender": 0.9630836047774158,
+ "first arriver == first ender": 0.0005428881650380022
+}

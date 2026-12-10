@@ -1,0 +1,2272 @@
+{
+ "run_dir": "../artifacts/burst_cal",
+ "basis": "busy",
+ "fit_windows": [
+  "pf_burst4",
+  "dec_burst4"
+ ],
+ "holdout_windows": [
+  "pf_steady",
+  "dec_steady",
+  "idle"
+ ],
+ "anchor_source": "../results/power_analysis/kernel_cal/kernel_prices.json",
+ "anchors": [
+  {
+   "kernel": "Marlin",
+   "shape": "dense",
+   "price_w_per_busy": 484.7160847794996,
+   "price_w_per_occ": 3877.728678235997,
+   "calibration_mean_occupancy": 0.125,
+   "serving_mean_occupancy": 0.1619942862158774,
+   "alternatives": {
+    "dense": {
+     "w_per_busy": 484.7160847794996,
+     "mean_occupancy": 0.125
+    },
+    "skinny": {
+     "w_per_busy": 261.5451099704163,
+     "mean_occupancy": 0.0625
+    }
+   }
+  },
+  {
+   "kernel": "per_token_group_quant_8bit_kernel",
+   "shape": "dense",
+   "price_w_per_busy": 336.2957936373405,
+   "price_w_per_occ": 336.2957936373405,
+   "calibration_mean_occupancy": 1.0,
+   "serving_mean_occupancy": 0.7322882056775167,
+   "alternatives": {
+    "dense": {
+     "w_per_busy": 336.2957936373405,
+     "mean_occupancy": 1.0
+    },
+    "skinny": {
+     "w_per_busy": 112.07122997509786,
+     "mean_occupancy": 0.21212121212629623
+    }
+   }
+  }
+ ],
+ "idle_floor_measured_w": [
+  94.6,
+  101.0
+ ],
+ "variants": {
+  "unanchored occ-basis, free intercept": {
+   "basis": "occ",
+   "idle_pinned_w": null,
+   "anchored": [],
+   "weights_w": {
+    "ncclDevKernel_AllReduce_Sum_bf16_RING_LL": 4300.046551203611,
+    "Marlin": 1412.131164557778,
+    "sparse_attn_fwd_kernel": 456.8035498386322,
+    "sm90_fp8_gemm_1d2d_impl": 0.0,
+    "mhc_post_tilelang_kernel": 343.6074796876797,
+    "per_token_group_quant_8bit_kernel": 2409.1113706881474,
+    "mhc_pre_big_fuse_with_norm_tilelang_kernel": 0.0,
+    "nvjet_sm90_tss_256x128_64x4_1x2_h_bz_coopA_TNT": 189.44987351195383,
+    "sm90_tf32_hc_prenorm_gemm_impl": 1755.2387577668906,
+    "fusedDeepseekV4QNormRopeKVRopeQuantInsertKernelReducedGrid": 0.0,
+    "moe_sum_vec_kernel": 1986.4830290202399,
+    "_fused_inv_rope_fp8_quant_per_head": 195.9140362776438,
+    "vectorized_elementwise_kernel": 498.69304724605206,
+    "kernel_cutlass_kernel_vllmmodelsdeepseek_v4nvidiaopssparse_attn_compress_cutedslSparseAttnCompressC128Block8Kernel_object_at__tensorptrf32gmemalign16o1024i64div16i64div161_tensorptri32gme_0": 1720.7948301279457,
+    "flash_fwd_splitkv_mla_fp8_sparse_kernel": 73.48777161232083,
+    "ncclDevKernel_AllGather_RING_LL": 19869.451049426734,
+    "nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_NNT": 0.0,
+    "nvjet_sm90_tst_64x32_64x16_1x2_h_bz_NNT": 0.0,
+    "flash_fwd_kernel": 0.0,
+    "rest": 86.81155670962775
+   },
+   "free_kernels": [
+    "ncclDevKernel_AllReduce_Sum_bf16_RING_LL",
+    "Marlin",
+    "sparse_attn_fwd_kernel",
+    "sm90_fp8_gemm_1d2d_impl",
+    "mhc_post_tilelang_kernel",
+    "per_token_group_quant_8bit_kernel",
+    "mhc_pre_big_fuse_with_norm_tilelang_kernel",
+    "nvjet_sm90_tss_256x128_64x4_1x2_h_bz_coopA_TNT",
+    "sm90_tf32_hc_prenorm_gemm_impl",
+    "fusedDeepseekV4QNormRopeKVRopeQuantInsertKernelReducedGrid",
+    "moe_sum_vec_kernel",
+    "_fused_inv_rope_fp8_quant_per_head",
+    "vectorized_elementwise_kernel",
+    "kernel_cutlass_kernel_vllmmodelsdeepseek_v4nvidiaopssparse_attn_compress_cutedslSparseAttnCompressC128Block8Kernel_object_at__tensorptrf32gmemalign16o1024i64div16i64div161_tensorptri32gme_0",
+    "flash_fwd_splitkv_mla_fp8_sparse_kernel",
+    "ncclDevKernel_AllGather_RING_LL",
+    "nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_NNT",
+    "nvjet_sm90_tst_64x32_64x16_1x2_h_bz_NNT",
+    "flash_fwd_kernel",
+    "rest"
+   ],
+   "idle_w": [
+    102.88581898012828,
+    104.82700222124132,
+    106.35827497175838,
+    104.72682725012076,
+    96.98584069581557,
+    97.07638314341585,
+    95.83677501111366,
+    92.68661563104368
+   ],
+   "n_rows": 13624,
+   "windows": {
+    "pf_burst4": {
+     "kind": "fit",
+     "mean_r": 0.9735,
+     "mean_mae_w": 14.299999999999999,
+     "mean_bias_w": -0.40712146954051964,
+     "mean_energy_ratio": 0.9981249999999999,
+     "mean_sd_ratio": 0.9662499999999999,
+     "measured_mean_w": 207.2288444232936,
+     "measured_sd_w": 97.63721645473498,
+     "per_gpu": {
+      "0": {
+       "r": 0.968,
+       "mae_w": 14.6,
+       "energy_ratio": 1.001,
+       "sd_ratio": 0.97
+      },
+      "1": {
+       "r": 0.977,
+       "mae_w": 15.2,
+       "energy_ratio": 1.002,
+       "sd_ratio": 0.94
+      },
+      "2": {
+       "r": 0.973,
+       "mae_w": 16.5,
+       "energy_ratio": 0.995,
+       "sd_ratio": 0.92
+      },
+      "3": {
+       "r": 0.974,
+       "mae_w": 14.8,
+       "energy_ratio": 1.001,
+       "sd_ratio": 0.94
+      },
+      "4": {
+       "r": 0.973,
+       "mae_w": 13.5,
+       "energy_ratio": 0.997,
+       "sd_ratio": 0.99
+      },
+      "5": {
+       "r": 0.973,
+       "mae_w": 12.8,
+       "energy_ratio": 0.996,
+       "sd_ratio": 0.97
+      },
+      "6": {
+       "r": 0.977,
+       "mae_w": 12.5,
+       "energy_ratio": 0.998,
+       "sd_ratio": 0.99
+      },
+      "7": {
+       "r": 0.973,
+       "mae_w": 14.5,
+       "energy_ratio": 0.995,
+       "sd_ratio": 1.01
+      }
+     }
+    },
+    "dec_burst4": {
+     "kind": "fit",
+     "mean_r": 0.975375,
+     "mean_mae_w": 12.725,
+     "mean_bias_w": 0.4749750477969603,
+     "mean_energy_ratio": 1.0023749999999998,
+     "mean_sd_ratio": 0.985,
+     "measured_mean_w": 212.17237452968547,
+     "measured_sd_w": 98.20874412058876,
+     "per_gpu": {
+      "0": {
+       "r": 0.982,
+       "mae_w": 10.3,
+       "energy_ratio": 0.999,
+       "sd_ratio": 0.98
+      },
+      "1": {
+       "r": 0.977,
+       "mae_w": 13.5,
+       "energy_ratio": 0.998,
+       "sd_ratio": 0.95
+      },
+      "2": {
+       "r": 0.976,
+       "mae_w": 14.3,
+       "energy_ratio": 1.006,
+       "sd_ratio": 0.94
+      },
+      "3": {
+       "r": 0.976,
+       "mae_w": 13.4,
+       "energy_ratio": 0.999,
+       "sd_ratio": 0.96
+      },
+      "4": {
+       "r": 0.975,
+       "mae_w": 12.4,
+       "energy_ratio": 1.004,
+       "sd_ratio": 1.01
+      },
+      "5": {
+       "r": 0.972,
+       "mae_w": 12.4,
+       "energy_ratio": 1.005,
+       "sd_ratio": 0.99
+      },
+      "6": {
+       "r": 0.977,
+       "mae_w": 11.3,
+       "energy_ratio": 1.002,
+       "sd_ratio": 1.01
+      },
+      "7": {
+       "r": 0.968,
+       "mae_w": 14.2,
+       "energy_ratio": 1.006,
+       "sd_ratio": 1.04
+      }
+     }
+    },
+    "pf_steady": {
+     "kind": "HOLDOUT",
+     "mean_r": 0.13037500000000002,
+     "mean_mae_w": 21.55,
+     "mean_bias_w": -1.4532412593926407,
+     "mean_energy_ratio": 0.9953749999999999,
+     "mean_sd_ratio": 0.3875,
+     "measured_mean_w": 291.5739389698621,
+     "measured_sd_w": 26.984023960051708,
+     "per_gpu": {
+      "0": {
+       "r": 0.147,
+       "mae_w": 21.7,
+       "energy_ratio": 0.998,
+       "sd_ratio": 0.38
+      },
+      "1": {
+       "r": 0.171,
+       "mae_w": 22.3,
+       "energy_ratio": 0.989,
+       "sd_ratio": 0.38
+      },
+      "2": {
+       "r": 0.117,
+       "mae_w": 22.3,
+       "energy_ratio": 0.979,
+       "sd_ratio": 0.38
+      },
+      "3": {
+       "r": 0.153,
+       "mae_w": 22.2,
+       "energy_ratio": 0.993,
+       "sd_ratio": 0.37
+      },
+      "4": {
+       "r": 0.087,
+       "mae_w": 21.7,
+       "energy_ratio": 1.0,
+       "sd_ratio": 0.38
+      },
+      "5": {
+       "r": 0.072,
+       "mae_w": 21.6,
+       "energy_ratio": 0.995,
+       "sd_ratio": 0.39
+      },
+      "6": {
+       "r": 0.189,
+       "mae_w": 19.8,
+       "energy_ratio": 1.003,
+       "sd_ratio": 0.42
+      },
+      "7": {
+       "r": 0.107,
+       "mae_w": 20.8,
+       "energy_ratio": 1.006,
+       "sd_ratio": 0.4
+      }
+     }
+    },
+    "dec_steady": {
+     "kind": "HOLDOUT",
+     "mean_r": 0.9239999999999999,
+     "mean_mae_w": 13.6875,
+     "mean_bias_w": -6.384127922297482,
+     "mean_energy_ratio": 0.979875,
+     "mean_sd_ratio": 0.86,
+     "measured_mean_w": 313.3380923110929,
+     "measured_sd_w": 50.02371145473252,
+     "per_gpu": {
+      "0": {
+       "r": 0.943,
+       "mae_w": 11.9,
+       "energy_ratio": 0.978,
+       "sd_ratio": 0.96
+      },
+      "1": {
+       "r": 0.933,
+       "mae_w": 17.4,
+       "energy_ratio": 0.965,
+       "sd_ratio": 0.85
+      },
+      "2": {
+       "r": 0.924,
+       "mae_w": 16.8,
+       "energy_ratio": 0.966,
+       "sd_ratio": 0.82
+      },
+      "3": {
+       "r": 0.925,
+       "mae_w": 14.1,
+       "energy_ratio": 0.98,
+       "sd_ratio": 0.82
+      },
+      "4": {
+       "r": 0.922,
+       "mae_w": 11.4,
+       "energy_ratio": 0.994,
+       "sd_ratio": 0.86
+      },
+      "5": {
+       "r": 0.918,
+       "mae_w": 13.7,
+       "energy_ratio": 0.984,
+       "sd_ratio": 0.83
+      },
+      "6": {
+       "r": 0.916,
+       "mae_w": 12.9,
+       "energy_ratio": 0.984,
+       "sd_ratio": 0.86
+      },
+      "7": {
+       "r": 0.911,
+       "mae_w": 11.3,
+       "energy_ratio": 0.988,
+       "sd_ratio": 0.88
+      }
+     }
+    },
+    "idle": {
+     "kind": "HOLDOUT",
+     "mean_r": 0.0,
+     "mean_mae_w": 3.925,
+     "mean_bias_w": 0.7024773060397818,
+     "mean_energy_ratio": 1.0067499999999998,
+     "mean_sd_ratio": 0.0,
+     "measured_mean_w": 99.4704649320399,
+     "measured_sd_w": 5.199556644556053,
+     "per_gpu": {
+      "0": {
+       "r": -0.0,
+       "mae_w": 2.5,
+       "energy_ratio": 1.017,
+       "sd_ratio": 0.0
+      },
+      "1": {
+       "r": -0.0,
+       "mae_w": 5.5,
+       "energy_ratio": 1.051,
+       "sd_ratio": 0.0
+      },
+      "2": {
+       "r": 0.0,
+       "mae_w": 6.5,
+       "energy_ratio": 1.061,
+       "sd_ratio": 0.0
+      },
+      "3": {
+       "r": null,
+       "mae_w": 3.8,
+       "energy_ratio": 1.034,
+       "sd_ratio": 0.0
+      },
+      "4": {
+       "r": null,
+       "mae_w": 3.2,
+       "energy_ratio": 0.971,
+       "sd_ratio": 0.0
+      },
+      "5": {
+       "r": 0.0,
+       "mae_w": 1.7,
+       "energy_ratio": 0.998,
+       "sd_ratio": 0.0
+      },
+      "6": {
+       "r": 0.0,
+       "mae_w": 2.9,
+       "energy_ratio": 0.976,
+       "sd_ratio": 0.0
+      },
+      "7": {
+       "r": null,
+       "mae_w": 5.3,
+       "energy_ratio": 0.946,
+       "sd_ratio": 0.0
+      }
+     }
+    }
+   },
+   "residual_structure": {
+    "pf_burst4": {
+     "mean_residual_w": 0.4,
+     "sd_residual_w": 22.5,
+     "top_correlates": [
+      {
+       "kernel": "ncclDevKernel_AllReduce_Sum_bf16_RING_LL",
+       "r_with_residual": 0.054,
+       "mean_activity": 0.0063
+      },
+      {
+       "kernel": "kernel_cutlass_kernel_vllmmodelsdeepseek_v4nvidiaopssparse_attn_compress_cutedslSparseAttnCompressC128Block8Kernel_object_at__tensorptrf32gmemalign16o1024i64div16i64div161_tensorptri32gme_0",
+       "r_with_residual": 0.031,
+       "mean_activity": 0.0018
+      },
+      {
+       "kernel": "Marlin",
+       "r_with_residual": 0.03,
+       "mean_activity": 0.015
+      },
+      {
+       "kernel": "per_token_group_quant_8bit_kernel",
+       "r_with_residual": 0.024,
+       "mean_activity": 0.0094
+      },
+      {
+       "kernel": "_fused_inv_rope_fp8_quant_per_head",
+       "r_with_residual": 0.024,
+       "mean_activity": 0.0042
+      },
+      {
+       "kernel": "rest",
+       "r_with_residual": 0.024,
+       "mean_activity": 0.0076
+      },
+      {
+       "kernel": "sm90_tf32_hc_prenorm_gemm_impl",
+       "r_with_residual": 0.023,
+       "mean_activity": 0.0008
+      },
+      {
+       "kernel": "moe_sum_vec_kernel",
+       "r_with_residual": 0.023,
+       "mean_activity": 0.0047
+      }
+     ]
+    },
+    "dec_burst4": {
+     "mean_residual_w": -0.5,
+     "sd_residual_w": 21.8,
+     "top_correlates": [
+      {
+       "kernel": "ncclDevKernel_AllReduce_Sum_bf16_RING_LL",
+       "r_with_residual": -0.072,
+       "mean_activity": 0.0057
+      },
+      {
+       "kernel": "sparse_attn_fwd_kernel",
+       "r_with_residual": -0.047,
+       "mean_activity": 0.0096
+      },
+      {
+       "kernel": "fusedDeepseekV4QNormRopeKVRopeQuantInsertKernelReducedGrid",
+       "r_with_residual": -0.047,
+       "mean_activity": 0.0032
+      },
+      {
+       "kernel": "_fused_inv_rope_fp8_quant_per_head",
+       "r_with_residual": -0.038,
+       "mean_activity": 0.0029
+      },
+      {
+       "kernel": "mhc_pre_big_fuse_with_norm_tilelang_kernel",
+       "r_with_residual": -0.037,
+       "mean_activity": 0.0055
+      },
+      {
+       "kernel": "moe_sum_vec_kernel",
+       "r_with_residual": -0.037,
+       "mean_activity": 0.0034
+      },
+      {
+       "kernel": "per_token_group_quant_8bit_kernel",
+       "r_with_residual": -0.036,
+       "mean_activity": 0.0076
+      },
+      {
+       "kernel": "nvjet_sm90_tss_256x128_64x4_1x2_h_bz_coopA_TNT",
+       "r_with_residual": -0.036,
+       "mean_activity": 0.0004
+      }
+     ]
+    },
+    "pf_steady": {
+     "mean_residual_w": 1.5,
+     "sd_residual_w": 26.8,
+     "top_correlates": [
+      {
+       "kernel": "sm90_fp8_gemm_1d2d_impl",
+       "r_with_residual": -0.189,
+       "mean_activity": 0.0069
+      },
+      {
+       "kernel": "per_token_group_quant_8bit_kernel",
+       "r_with_residual": -0.185,
+       "mean_activity": 0.0168
+      },
+      {
+       "kernel": "fusedDeepseekV4QNormRopeKVRopeQuantInsertKernelReducedGrid",
+       "r_with_residual": -0.176,
+       "mean_activity": 0.0097
+      },
+      {
+       "kernel": "sparse_attn_fwd_kernel",
+       "r_with_residual": -0.16,
+       "mean_activity": 0.0574
+      },
+      {
+       "kernel": "nvjet_sm90_tss_256x128_64x4_1x2_h_bz_coopA_TNT",
+       "r_with_residual": -0.138,
+       "mean_activity": 0.0023
+      },
+      {
+       "kernel": "mhc_pre_big_fuse_with_norm_tilelang_kernel",
+       "r_with_residual": -0.121,
+       "mean_activity": 0.0149
+      },
+      {
+       "kernel": "sm90_tf32_hc_prenorm_gemm_impl",
+       "r_with_residual": -0.119,
+       "mean_activity": 0.0014
+      },
+      {
+       "kernel": "_fused_inv_rope_fp8_quant_per_head",
+       "r_with_residual": -0.119,
+       "mean_activity": 0.0074
+      }
+     ]
+    },
+    "dec_steady": {
+     "mean_residual_w": 6.4,
+     "sd_residual_w": 19.5,
+     "top_correlates": [
+      {
+       "kernel": "ncclDevKernel_AllReduce_Sum_bf16_RING_LL",
+       "r_with_residual": -0.35,
+       "mean_activity": 0.0074
+      },
+      {
+       "kernel": "flash_fwd_splitkv_mla_fp8_sparse_kernel",
+       "r_with_residual": 0.323,
+       "mean_activity": 0.0038
+      },
+      {
+       "kernel": "Marlin",
+       "r_with_residual": 0.284,
+       "mean_activity": 0.0933
+      },
+      {
+       "kernel": "sm90_fp8_gemm_1d2d_impl",
+       "r_with_residual": 0.258,
+       "mean_activity": 0.0117
+      },
+      {
+       "kernel": "rest",
+       "r_with_residual": 0.252,
+       "mean_activity": 0.0244
+      },
+      {
+       "kernel": "sparse_attn_fwd_kernel",
+       "r_with_residual": -0.226,
+       "mean_activity": 0.0035
+      },
+      {
+       "kernel": "mhc_post_tilelang_kernel",
+       "r_with_residual": -0.205,
+       "mean_activity": 0.0037
+      },
+      {
+       "kernel": "_fused_inv_rope_fp8_quant_per_head",
+       "r_with_residual": -0.204,
+       "mean_activity": 0.0016
+      }
+     ]
+    },
+    "idle": {
+     "mean_residual_w": -0.7,
+     "sd_residual_w": 6.3,
+     "top_correlates": []
+    }
+   }
+  },
+  "anchored busy-basis, free intercept": {
+   "basis": "busy",
+   "idle_pinned_w": null,
+   "anchored": [
+    "Marlin",
+    "per_token_group_quant_8bit_kernel"
+   ],
+   "weights_w": {
+    "ncclDevKernel_AllReduce_Sum_bf16_RING_LL": 38.16573431527326,
+    "Marlin": 484.7160847794996,
+    "sparse_attn_fwd_kernel": 408.05390347707805,
+    "sm90_fp8_gemm_1d2d_impl": 0.0,
+    "mhc_post_tilelang_kernel": 0.0,
+    "per_token_group_quant_8bit_kernel": 336.2957936373405,
+    "mhc_pre_big_fuse_with_norm_tilelang_kernel": 0.0,
+    "nvjet_sm90_tss_256x128_64x4_1x2_h_bz_coopA_TNT": 0.0,
+    "sm90_tf32_hc_prenorm_gemm_impl": 0.0,
+    "fusedDeepseekV4QNormRopeKVRopeQuantInsertKernelReducedGrid": 3871.9315212114184,
+    "moe_sum_vec_kernel": 0.0,
+    "_fused_inv_rope_fp8_quant_per_head": 0.0,
+    "vectorized_elementwise_kernel": 0.0,
+    "kernel_cutlass_kernel_vllmmodelsdeepseek_v4nvidiaopssparse_attn_compress_cutedslSparseAttnCompressC128Block8Kernel_object_at__tensorptrf32gmemalign16o1024i64div16i64div161_tensorptri32gme_0": 0.0,
+    "flash_fwd_splitkv_mla_fp8_sparse_kernel": 0.0,
+    "ncclDevKernel_AllGather_RING_LL": 0.0,
+    "nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_NNT": 0.0,
+    "nvjet_sm90_tst_64x32_64x16_1x2_h_bz_NNT": 0.0,
+    "flash_fwd_kernel": 0.0,
+    "rest": 0.0
+   },
+   "free_kernels": [
+    "ncclDevKernel_AllReduce_Sum_bf16_RING_LL",
+    "sparse_attn_fwd_kernel",
+    "sm90_fp8_gemm_1d2d_impl",
+    "mhc_post_tilelang_kernel",
+    "mhc_pre_big_fuse_with_norm_tilelang_kernel",
+    "nvjet_sm90_tss_256x128_64x4_1x2_h_bz_coopA_TNT",
+    "sm90_tf32_hc_prenorm_gemm_impl",
+    "fusedDeepseekV4QNormRopeKVRopeQuantInsertKernelReducedGrid",
+    "moe_sum_vec_kernel",
+    "_fused_inv_rope_fp8_quant_per_head",
+    "vectorized_elementwise_kernel",
+    "kernel_cutlass_kernel_vllmmodelsdeepseek_v4nvidiaopssparse_attn_compress_cutedslSparseAttnCompressC128Block8Kernel_object_at__tensorptrf32gmemalign16o1024i64div16i64div161_tensorptri32gme_0",
+    "flash_fwd_splitkv_mla_fp8_sparse_kernel",
+    "ncclDevKernel_AllGather_RING_LL",
+    "nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_NNT",
+    "nvjet_sm90_tst_64x32_64x16_1x2_h_bz_NNT",
+    "flash_fwd_kernel",
+    "rest"
+   ],
+   "idle_w": [
+    101.23129680082481,
+    103.30536728904875,
+    105.17682828828477,
+    103.64147052974702,
+    95.55757752990407,
+    95.94445009800489,
+    94.46552323210783,
+    91.47671972057212
+   ],
+   "n_rows": 13624,
+   "windows": {
+    "pf_burst4": {
+     "kind": "fit",
+     "mean_r": 0.9702500000000001,
+     "mean_mae_w": 15.05,
+     "mean_bias_w": -0.9687607965045397,
+     "mean_energy_ratio": 0.99525,
+     "mean_sd_ratio": 0.9774999999999999,
+     "measured_mean_w": 207.2288444232936,
+     "measured_sd_w": 97.63721645473498,
+     "per_gpu": {
+      "0": {
+       "r": 0.964,
+       "mae_w": 14.7,
+       "energy_ratio": 0.998,
+       "sd_ratio": 0.98
+      },
+      "1": {
+       "r": 0.974,
+       "mae_w": 15.1,
+       "energy_ratio": 0.998,
+       "sd_ratio": 0.95
+      },
+      "2": {
+       "r": 0.97,
+       "mae_w": 16.8,
+       "energy_ratio": 0.992,
+       "sd_ratio": 0.93
+      },
+      "3": {
+       "r": 0.97,
+       "mae_w": 15.3,
+       "energy_ratio": 0.998,
+       "sd_ratio": 0.95
+      },
+      "4": {
+       "r": 0.97,
+       "mae_w": 14.8,
+       "energy_ratio": 0.994,
+       "sd_ratio": 1.01
+      },
+      "5": {
+       "r": 0.97,
+       "mae_w": 13.8,
+       "energy_ratio": 0.993,
+       "sd_ratio": 0.98
+      },
+      "6": {
+       "r": 0.974,
+       "mae_w": 14.0,
+       "energy_ratio": 0.996,
+       "sd_ratio": 1.0
+      },
+      "7": {
+       "r": 0.97,
+       "mae_w": 15.9,
+       "energy_ratio": 0.993,
+       "sd_ratio": 1.02
+      }
+     }
+    },
+    "dec_burst4": {
+     "kind": "fit",
+     "mean_r": 0.97325,
+     "mean_mae_w": 13.3,
+     "mean_bias_w": 1.1302209292548646,
+     "mean_energy_ratio": 1.005375,
+     "mean_sd_ratio": 1.01125,
+     "measured_mean_w": 212.17237452968547,
+     "measured_sd_w": 98.20874412058876,
+     "per_gpu": {
+      "0": {
+       "r": 0.979,
+       "mae_w": 10.8,
+       "energy_ratio": 1.002,
+       "sd_ratio": 1.01
+      },
+      "1": {
+       "r": 0.974,
+       "mae_w": 13.1,
+       "energy_ratio": 1.002,
+       "sd_ratio": 0.98
+      },
+      "2": {
+       "r": 0.974,
+       "mae_w": 13.4,
+       "energy_ratio": 1.009,
+       "sd_ratio": 0.97
+      },
+      "3": {
+       "r": 0.973,
+       "mae_w": 13.4,
+       "energy_ratio": 1.002,
+       "sd_ratio": 0.98
+      },
+      "4": {
+       "r": 0.974,
+       "mae_w": 13.6,
+       "energy_ratio": 1.007,
+       "sd_ratio": 1.04
+      },
+      "5": {
+       "r": 0.971,
+       "mae_w": 13.0,
+       "energy_ratio": 1.008,
+       "sd_ratio": 1.01
+      },
+      "6": {
+       "r": 0.975,
+       "mae_w": 13.0,
+       "energy_ratio": 1.005,
+       "sd_ratio": 1.04
+      },
+      "7": {
+       "r": 0.966,
+       "mae_w": 16.1,
+       "energy_ratio": 1.008,
+       "sd_ratio": 1.06
+      }
+     }
+    },
+    "pf_steady": {
+     "kind": "HOLDOUT",
+     "mean_r": 0.10725,
+     "mean_mae_w": 22.975,
+     "mean_bias_w": -1.3712996485923947,
+     "mean_energy_ratio": 0.995375,
+     "mean_sd_ratio": 0.5825,
+     "measured_mean_w": 291.5739389698621,
+     "measured_sd_w": 26.984023960051708,
+     "per_gpu": {
+      "0": {
+       "r": 0.098,
+       "mae_w": 23.5,
+       "energy_ratio": 0.999,
+       "sd_ratio": 0.57
+      },
+      "1": {
+       "r": 0.17,
+       "mae_w": 23.2,
+       "energy_ratio": 0.989,
+       "sd_ratio": 0.57
+      },
+      "2": {
+       "r": 0.074,
+       "mae_w": 24.0,
+       "energy_ratio": 0.978,
+       "sd_ratio": 0.57
+      },
+      "3": {
+       "r": 0.151,
+       "mae_w": 23.2,
+       "energy_ratio": 0.992,
+       "sd_ratio": 0.55
+      },
+      "4": {
+       "r": 0.088,
+       "mae_w": 23.1,
+       "energy_ratio": 1.0,
+       "sd_ratio": 0.57
+      },
+      "5": {
+       "r": 0.058,
+       "mae_w": 23.1,
+       "energy_ratio": 0.996,
+       "sd_ratio": 0.59
+      },
+      "6": {
+       "r": 0.136,
+       "mae_w": 21.4,
+       "energy_ratio": 1.003,
+       "sd_ratio": 0.63
+      },
+      "7": {
+       "r": 0.083,
+       "mae_w": 22.3,
+       "energy_ratio": 1.006,
+       "sd_ratio": 0.61
+      }
+     }
+    },
+    "dec_steady": {
+     "kind": "HOLDOUT",
+     "mean_r": 0.930625,
+     "mean_mae_w": 11.3125,
+     "mean_bias_w": 4.535742094986883,
+     "mean_energy_ratio": 1.0145,
+     "mean_sd_ratio": 0.9824999999999999,
+     "measured_mean_w": 313.3380923110929,
+     "measured_sd_w": 50.02371145473252,
+     "per_gpu": {
+      "0": {
+       "r": 0.94,
+       "mae_w": 10.3,
+       "energy_ratio": 1.014,
+       "sd_ratio": 1.06
+      },
+      "1": {
+       "r": 0.934,
+       "mae_w": 10.3,
+       "energy_ratio": 1.001,
+       "sd_ratio": 0.94
+      },
+      "2": {
+       "r": 0.926,
+       "mae_w": 11.2,
+       "energy_ratio": 1.0,
+       "sd_ratio": 0.95
+      },
+      "3": {
+       "r": 0.938,
+       "mae_w": 10.6,
+       "energy_ratio": 1.014,
+       "sd_ratio": 0.96
+      },
+      "4": {
+       "r": 0.929,
+       "mae_w": 13.0,
+       "energy_ratio": 1.028,
+       "sd_ratio": 0.99
+      },
+      "5": {
+       "r": 0.932,
+       "mae_w": 11.0,
+       "energy_ratio": 1.019,
+       "sd_ratio": 0.95
+      },
+      "6": {
+       "r": 0.928,
+       "mae_w": 12.2,
+       "energy_ratio": 1.019,
+       "sd_ratio": 1.0
+      },
+      "7": {
+       "r": 0.918,
+       "mae_w": 11.9,
+       "energy_ratio": 1.021,
+       "sd_ratio": 1.01
+      }
+     }
+    },
+    "idle": {
+     "kind": "HOLDOUT",
+     "mean_r": 0.0,
+     "mean_mae_w": 3.875,
+     "mean_bias_w": -0.6205607459781234,
+     "mean_energy_ratio": 0.9935,
+     "mean_sd_ratio": 0.0,
+     "measured_mean_w": 99.4704649320399,
+     "measured_sd_w": 5.199556644556053,
+     "per_gpu": {
+      "0": {
+       "r": 0.0,
+       "mae_w": 1.9,
+       "energy_ratio": 1.0,
+       "sd_ratio": 0.0
+      },
+      "1": {
+       "r": 0.0,
+       "mae_w": 4.1,
+       "energy_ratio": 1.036,
+       "sd_ratio": 0.0
+      },
+      "2": {
+       "r": -0.0,
+       "mae_w": 5.4,
+       "energy_ratio": 1.049,
+       "sd_ratio": 0.0
+      },
+      "3": {
+       "r": null,
+       "mae_w": 3.0,
+       "energy_ratio": 1.024,
+       "sd_ratio": 0.0
+      },
+      "4": {
+       "r": 0.0,
+       "mae_w": 4.3,
+       "energy_ratio": 0.957,
+       "sd_ratio": 0.0
+      },
+      "5": {
+       "r": 0.0,
+       "mae_w": 2.0,
+       "energy_ratio": 0.986,
+       "sd_ratio": 0.0
+      },
+      "6": {
+       "r": -0.0,
+       "mae_w": 3.8,
+       "energy_ratio": 0.962,
+       "sd_ratio": 0.0
+      },
+      "7": {
+       "r": 0.0,
+       "mae_w": 6.5,
+       "energy_ratio": 0.934,
+       "sd_ratio": 0.0
+      }
+     }
+    }
+   },
+   "residual_structure": {
+    "pf_burst4": {
+     "mean_residual_w": 1.0,
+     "sd_residual_w": 23.8,
+     "top_correlates": [
+      {
+       "kernel": "Marlin",
+       "r_with_residual": -0.04,
+       "mean_activity": 0.1202
+      },
+      {
+       "kernel": "sparse_attn_fwd_kernel",
+       "r_with_residual": -0.036,
+       "mean_activity": 0.0322
+      },
+      {
+       "kernel": "fusedDeepseekV4QNormRopeKVRopeQuantInsertKernelReducedGrid",
+       "r_with_residual": -0.035,
+       "mean_activity": 0.0054
+      },
+      {
+       "kernel": "ncclDevKernel_AllReduce_Sum_bf16_RING_LL",
+       "r_with_residual": 0.034,
+       "mean_activity": 0.3108
+      },
+      {
+       "kernel": "ncclDevKernel_AllGather_RING_LL",
+       "r_with_residual": 0.03,
+       "mean_activity": 0.0002
+      },
+      {
+       "kernel": "nvjet_sm90_tss_256x128_64x4_1x2_h_bz_coopA_TNT",
+       "r_with_residual": -0.027,
+       "mean_activity": 0.0069
+      },
+      {
+       "kernel": "rest",
+       "r_with_residual": -0.015,
+       "mean_activity": 0.0124
+      },
+      {
+       "kernel": "sm90_fp8_gemm_1d2d_impl",
+       "r_with_residual": -0.014,
+       "mean_activity": 0.0206
+      }
+     ]
+    },
+    "dec_burst4": {
+     "mean_residual_w": -1.1,
+     "sd_residual_w": 23.0,
+     "top_correlates": [
+      {
+       "kernel": "Marlin",
+       "r_with_residual": -0.194,
+       "mean_activity": 0.1699
+      },
+      {
+       "kernel": "rest",
+       "r_with_residual": -0.182,
+       "mean_activity": 0.0359
+      },
+      {
+       "kernel": "sm90_fp8_gemm_1d2d_impl",
+       "r_with_residual": -0.181,
+       "mean_activity": 0.0369
+      },
+      {
+       "kernel": "flash_fwd_splitkv_mla_fp8_sparse_kernel",
+       "r_with_residual": -0.176,
+       "mean_activity": 0.0054
+      },
+      {
+       "kernel": "per_token_group_quant_8bit_kernel",
+       "r_with_residual": -0.152,
+       "mean_activity": 0.0144
+      },
+      {
+       "kernel": "kernel_cutlass_kernel_vllmmodelsdeepseek_v4nvidiaopssparse_attn_compress_cutedslSparseAttnCompressC128Block8Kernel_object_at__tensorptrf32gmemalign16o1024i64div16i64div161_tensorptri32gme_0",
+       "r_with_residual": -0.152,
+       "mean_activity": 0.0022
+      },
+      {
+       "kernel": "vectorized_elementwise_kernel",
+       "r_with_residual": -0.145,
+       "mean_activity": 0.0026
+      },
+      {
+       "kernel": "mhc_pre_big_fuse_with_norm_tilelang_kernel",
+       "r_with_residual": -0.132,
+       "mean_activity": 0.0087
+      }
+     ]
+    },
+    "pf_steady": {
+     "mean_residual_w": 1.4,
+     "sd_residual_w": 28.8,
+     "top_correlates": [
+      {
+       "kernel": "Marlin",
+       "r_with_residual": -0.326,
+       "mean_activity": 0.2141
+      },
+      {
+       "kernel": "fusedDeepseekV4QNormRopeKVRopeQuantInsertKernelReducedGrid",
+       "r_with_residual": -0.243,
+       "mean_activity": 0.0097
+      },
+      {
+       "kernel": "ncclDevKernel_AllReduce_Sum_bf16_RING_LL",
+       "r_with_residual": 0.23,
+       "mean_activity": 0.5531
+      },
+      {
+       "kernel": "sparse_attn_fwd_kernel",
+       "r_with_residual": -0.214,
+       "mean_activity": 0.0574
+      },
+      {
+       "kernel": "sm90_fp8_gemm_1d2d_impl",
+       "r_with_residual": -0.211,
+       "mean_activity": 0.0366
+      },
+      {
+       "kernel": "per_token_group_quant_8bit_kernel",
+       "r_with_residual": -0.172,
+       "mean_activity": 0.0168
+      },
+      {
+       "kernel": "nvjet_sm90_tss_256x128_64x4_1x2_h_bz_coopA_TNT",
+       "r_with_residual": -0.152,
+       "mean_activity": 0.0122
+      },
+      {
+       "kernel": "rest",
+       "r_with_residual": -0.135,
+       "mean_activity": 0.022
+      }
+     ]
+    },
+    "dec_steady": {
+     "mean_residual_w": -4.5,
+     "sd_residual_w": 18.5,
+     "top_correlates": [
+      {
+       "kernel": "vectorized_elementwise_kernel",
+       "r_with_residual": -0.152,
+       "mean_activity": 0.0041
+      },
+      {
+       "kernel": "ncclDevKernel_AllGather_RING_LL",
+       "r_with_residual": 0.127,
+       "mean_activity": 0.0116
+      },
+      {
+       "kernel": "sm90_tf32_hc_prenorm_gemm_impl",
+       "r_with_residual": -0.122,
+       "mean_activity": 0.0119
+      },
+      {
+       "kernel": "Marlin",
+       "r_with_residual": -0.121,
+       "mean_activity": 0.3879
+      },
+      {
+       "kernel": "mhc_pre_big_fuse_with_norm_tilelang_kernel",
+       "r_with_residual": -0.118,
+       "mean_activity": 0.0136
+      },
+      {
+       "kernel": "ncclDevKernel_AllReduce_Sum_bf16_RING_LL",
+       "r_with_residual": -0.113,
+       "mean_activity": 0.3655
+      },
+      {
+       "kernel": "mhc_post_tilelang_kernel",
+       "r_with_residual": -0.105,
+       "mean_activity": 0.0162
+      },
+      {
+       "kernel": "moe_sum_vec_kernel",
+       "r_with_residual": -0.093,
+       "mean_activity": 0.0048
+      }
+     ]
+    },
+    "idle": {
+     "mean_residual_w": 0.6,
+     "sd_residual_w": 6.3,
+     "top_correlates": []
+    }
+   }
+  },
+  "anchored busy-basis, intercept pinned at 99 W": {
+   "basis": "busy",
+   "idle_pinned_w": 99.1,
+   "anchored": [
+    "Marlin",
+    "per_token_group_quant_8bit_kernel"
+   ],
+   "weights_w": {
+    "ncclDevKernel_AllReduce_Sum_bf16_RING_LL": 37.502453385192595,
+    "Marlin": 484.7160847794996,
+    "sparse_attn_fwd_kernel": 408.2626270786418,
+    "sm90_fp8_gemm_1d2d_impl": 0.0,
+    "mhc_post_tilelang_kernel": 0.0,
+    "per_token_group_quant_8bit_kernel": 336.2957936373405,
+    "mhc_pre_big_fuse_with_norm_tilelang_kernel": 0.0,
+    "nvjet_sm90_tss_256x128_64x4_1x2_h_bz_coopA_TNT": 0.0,
+    "sm90_tf32_hc_prenorm_gemm_impl": 0.0,
+    "fusedDeepseekV4QNormRopeKVRopeQuantInsertKernelReducedGrid": 3882.902603513316,
+    "moe_sum_vec_kernel": 0.0,
+    "_fused_inv_rope_fp8_quant_per_head": 0.0,
+    "vectorized_elementwise_kernel": 0.0,
+    "kernel_cutlass_kernel_vllmmodelsdeepseek_v4nvidiaopssparse_attn_compress_cutedslSparseAttnCompressC128Block8Kernel_object_at__tensorptrf32gmemalign16o1024i64div16i64div161_tensorptri32gme_0": 0.0,
+    "flash_fwd_splitkv_mla_fp8_sparse_kernel": 0.0,
+    "ncclDevKernel_AllGather_RING_LL": 0.0,
+    "nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_NNT": 0.0,
+    "nvjet_sm90_tst_64x32_64x16_1x2_h_bz_NNT": 0.0,
+    "flash_fwd_kernel": 0.0,
+    "rest": 0.0
+   },
+   "free_kernels": [
+    "ncclDevKernel_AllReduce_Sum_bf16_RING_LL",
+    "sparse_attn_fwd_kernel",
+    "sm90_fp8_gemm_1d2d_impl",
+    "mhc_post_tilelang_kernel",
+    "mhc_pre_big_fuse_with_norm_tilelang_kernel",
+    "nvjet_sm90_tss_256x128_64x4_1x2_h_bz_coopA_TNT",
+    "sm90_tf32_hc_prenorm_gemm_impl",
+    "fusedDeepseekV4QNormRopeKVRopeQuantInsertKernelReducedGrid",
+    "moe_sum_vec_kernel",
+    "_fused_inv_rope_fp8_quant_per_head",
+    "vectorized_elementwise_kernel",
+    "kernel_cutlass_kernel_vllmmodelsdeepseek_v4nvidiaopssparse_attn_compress_cutedslSparseAttnCompressC128Block8Kernel_object_at__tensorptrf32gmemalign16o1024i64div16i64div161_tensorptri32gme_0",
+    "flash_fwd_splitkv_mla_fp8_sparse_kernel",
+    "ncclDevKernel_AllGather_RING_LL",
+    "nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_NNT",
+    "nvjet_sm90_tst_64x32_64x16_1x2_h_bz_NNT",
+    "flash_fwd_kernel",
+    "rest"
+   ],
+   "idle_w": [
+    99.1,
+    99.1,
+    99.1,
+    99.1,
+    99.1,
+    99.1,
+    99.1,
+    99.1
+   ],
+   "n_rows": 13624,
+   "windows": {
+    "pf_burst4": {
+     "kind": "fit",
+     "mean_r": 0.9702500000000001,
+     "mean_mae_w": 14.625,
+     "mean_bias_w": -0.8586565036031067,
+     "mean_energy_ratio": 0.996375,
+     "mean_sd_ratio": 0.9774999999999999,
+     "measured_mean_w": 207.2288444232936,
+     "measured_sd_w": 97.63721645473498,
+     "per_gpu": {
+      "0": {
+       "r": 0.964,
+       "mae_w": 15.0,
+       "energy_ratio": 0.987,
+       "sd_ratio": 0.98
+      },
+      "1": {
+       "r": 0.974,
+       "mae_w": 13.9,
+       "energy_ratio": 0.978,
+       "sd_ratio": 0.95
+      },
+      "2": {
+       "r": 0.97,
+       "mae_w": 15.7,
+       "energy_ratio": 0.963,
+       "sd_ratio": 0.93
+      },
+      "3": {
+       "r": 0.97,
+       "mae_w": 14.9,
+       "energy_ratio": 0.976,
+       "sd_ratio": 0.95
+      },
+      "4": {
+       "r": 0.97,
+       "mae_w": 13.7,
+       "energy_ratio": 1.011,
+       "sd_ratio": 1.01
+      },
+      "5": {
+       "r": 0.97,
+       "mae_w": 14.6,
+       "energy_ratio": 1.008,
+       "sd_ratio": 0.98
+      },
+      "6": {
+       "r": 0.974,
+       "mae_w": 14.1,
+       "energy_ratio": 1.018,
+       "sd_ratio": 1.0
+      },
+      "7": {
+       "r": 0.97,
+       "mae_w": 15.1,
+       "energy_ratio": 1.03,
+       "sd_ratio": 1.02
+      }
+     }
+    },
+    "dec_burst4": {
+     "kind": "fit",
+     "mean_r": 0.97325,
+     "mean_mae_w": 13.225000000000001,
+     "mean_bias_w": 1.228255606280771,
+     "mean_energy_ratio": 1.0065,
+     "mean_sd_ratio": 1.01,
+     "measured_mean_w": 212.17237452968547,
+     "measured_sd_w": 98.20874412058876,
+     "per_gpu": {
+      "0": {
+       "r": 0.979,
+       "mae_w": 11.4,
+       "energy_ratio": 0.992,
+       "sd_ratio": 1.0
+      },
+      "1": {
+       "r": 0.974,
+       "mae_w": 12.3,
+       "energy_ratio": 0.982,
+       "sd_ratio": 0.98
+      },
+      "2": {
+       "r": 0.974,
+       "mae_w": 12.5,
+       "energy_ratio": 0.98,
+       "sd_ratio": 0.97
+      },
+      "3": {
+       "r": 0.973,
+       "mae_w": 13.4,
+       "energy_ratio": 0.981,
+       "sd_ratio": 0.98
+      },
+      "4": {
+       "r": 0.974,
+       "mae_w": 13.0,
+       "energy_ratio": 1.023,
+       "sd_ratio": 1.04
+      },
+      "5": {
+       "r": 0.971,
+       "mae_w": 13.8,
+       "energy_ratio": 1.022,
+       "sd_ratio": 1.01
+      },
+      "6": {
+       "r": 0.975,
+       "mae_w": 13.1,
+       "energy_ratio": 1.027,
+       "sd_ratio": 1.04
+      },
+      "7": {
+       "r": 0.966,
+       "mae_w": 16.3,
+       "energy_ratio": 1.045,
+       "sd_ratio": 1.06
+      }
+     }
+    },
+    "pf_steady": {
+     "kind": "HOLDOUT",
+     "mean_r": 0.10725,
+     "mean_mae_w": 23.5375,
+     "mean_bias_w": -1.370114839763212,
+     "mean_energy_ratio": 0.996,
+     "mean_sd_ratio": 0.58375,
+     "measured_mean_w": 291.5739389698621,
+     "measured_sd_w": 26.984023960051708,
+     "per_gpu": {
+      "0": {
+       "r": 0.098,
+       "mae_w": 23.6,
+       "energy_ratio": 0.991,
+       "sd_ratio": 0.57
+      },
+      "1": {
+       "r": 0.17,
+       "mae_w": 23.8,
+       "energy_ratio": 0.974,
+       "sd_ratio": 0.57
+      },
+      "2": {
+       "r": 0.074,
+       "mae_w": 25.7,
+       "energy_ratio": 0.958,
+       "sd_ratio": 0.57
+      },
+      "3": {
+       "r": 0.151,
+       "mae_w": 23.9,
+       "energy_ratio": 0.976,
+       "sd_ratio": 0.55
+      },
+      "4": {
+       "r": 0.088,
+       "mae_w": 23.1,
+       "energy_ratio": 1.012,
+       "sd_ratio": 0.58
+      },
+      "5": {
+       "r": 0.058,
+       "mae_w": 23.1,
+       "energy_ratio": 1.006,
+       "sd_ratio": 0.59
+      },
+      "6": {
+       "r": 0.136,
+       "mae_w": 21.6,
+       "energy_ratio": 1.018,
+       "sd_ratio": 0.63
+      },
+      "7": {
+       "r": 0.083,
+       "mae_w": 23.5,
+       "energy_ratio": 1.033,
+       "sd_ratio": 0.61
+      }
+     }
+    },
+    "dec_steady": {
+     "kind": "HOLDOUT",
+     "mean_r": 0.93075,
+     "mean_mae_w": 12.85,
+     "mean_bias_w": 4.55659741771921,
+     "mean_energy_ratio": 1.014875,
+     "mean_sd_ratio": 0.98125,
+     "measured_mean_w": 313.3380923110929,
+     "measured_sd_w": 50.02371145473252,
+     "per_gpu": {
+      "0": {
+       "r": 0.94,
+       "mae_w": 9.6,
+       "energy_ratio": 1.007,
+       "sd_ratio": 1.05
+      },
+      "1": {
+       "r": 0.934,
+       "mae_w": 11.3,
+       "energy_ratio": 0.988,
+       "sd_ratio": 0.94
+      },
+      "2": {
+       "r": 0.926,
+       "mae_w": 12.8,
+       "energy_ratio": 0.98,
+       "sd_ratio": 0.95
+      },
+      "3": {
+       "r": 0.938,
+       "mae_w": 10.1,
+       "energy_ratio": 0.999,
+       "sd_ratio": 0.96
+      },
+      "4": {
+       "r": 0.929,
+       "mae_w": 15.2,
+       "energy_ratio": 1.039,
+       "sd_ratio": 0.99
+      },
+      "5": {
+       "r": 0.933,
+       "mae_w": 12.3,
+       "energy_ratio": 1.028,
+       "sd_ratio": 0.95
+      },
+      "6": {
+       "r": 0.928,
+       "mae_w": 14.4,
+       "energy_ratio": 1.033,
+       "sd_ratio": 1.0
+      },
+      "7": {
+       "r": 0.918,
+       "mae_w": 17.1,
+       "energy_ratio": 1.045,
+       "sd_ratio": 1.01
+      }
+     }
+    },
+    "idle": {
+     "kind": "HOLDOUT",
+     "mean_r": NaN,
+     "mean_mae_w": 2.475,
+     "mean_bias_w": -0.3704649320399105,
+     "mean_energy_ratio": 0.996375,
+     "mean_sd_ratio": 0.0,
+     "measured_mean_w": 99.4704649320399,
+     "measured_sd_w": 5.199556644556053,
+     "per_gpu": {
+      "0": {
+       "r": null,
+       "mae_w": 2.7,
+       "energy_ratio": 0.979,
+       "sd_ratio": 0.0
+      },
+      "1": {
+       "r": null,
+       "mae_w": 2.5,
+       "energy_ratio": 0.994,
+       "sd_ratio": 0.0
+      },
+      "2": {
+       "r": null,
+       "mae_w": 2.3,
+       "energy_ratio": 0.988,
+       "sd_ratio": 0.0
+      },
+      "3": {
+       "r": null,
+       "mae_w": 2.7,
+       "energy_ratio": 0.979,
+       "sd_ratio": 0.0
+      },
+      "4": {
+       "r": null,
+       "mae_w": 2.2,
+       "energy_ratio": 0.992,
+       "sd_ratio": 0.0
+      },
+      "5": {
+       "r": null,
+       "mae_w": 2.5,
+       "energy_ratio": 1.019,
+       "sd_ratio": 0.0
+      },
+      "6": {
+       "r": null,
+       "mae_w": 2.5,
+       "energy_ratio": 1.009,
+       "sd_ratio": 0.0
+      },
+      "7": {
+       "r": null,
+       "mae_w": 2.4,
+       "energy_ratio": 1.011,
+       "sd_ratio": 0.0
+      }
+     }
+    }
+   },
+   "residual_structure": {
+    "pf_burst4": {
+     "mean_residual_w": 0.9,
+     "sd_residual_w": 24.2,
+     "top_correlates": [
+      {
+       "kernel": "ncclDevKernel_AllReduce_Sum_bf16_RING_LL",
+       "r_with_residual": 0.038,
+       "mean_activity": 0.3108
+      },
+      {
+       "kernel": "ncclDevKernel_AllGather_RING_LL",
+       "r_with_residual": 0.036,
+       "mean_activity": 0.0002
+      },
+      {
+       "kernel": "Marlin",
+       "r_with_residual": -0.034,
+       "mean_activity": 0.1202
+      },
+      {
+       "kernel": "sparse_attn_fwd_kernel",
+       "r_with_residual": -0.031,
+       "mean_activity": 0.0322
+      },
+      {
+       "kernel": "fusedDeepseekV4QNormRopeKVRopeQuantInsertKernelReducedGrid",
+       "r_with_residual": -0.029,
+       "mean_activity": 0.0054
+      },
+      {
+       "kernel": "nvjet_sm90_tss_256x128_64x4_1x2_h_bz_coopA_TNT",
+       "r_with_residual": -0.021,
+       "mean_activity": 0.0069
+      },
+      {
+       "kernel": "rest",
+       "r_with_residual": -0.01,
+       "mean_activity": 0.0124
+      },
+      {
+       "kernel": "sm90_fp8_gemm_1d2d_impl",
+       "r_with_residual": -0.009,
+       "mean_activity": 0.0206
+      }
+     ]
+    },
+    "dec_burst4": {
+     "mean_residual_w": -1.2,
+     "sd_residual_w": 23.5,
+     "top_correlates": [
+      {
+       "kernel": "Marlin",
+       "r_with_residual": -0.185,
+       "mean_activity": 0.1699
+      },
+      {
+       "kernel": "rest",
+       "r_with_residual": -0.174,
+       "mean_activity": 0.0359
+      },
+      {
+       "kernel": "sm90_fp8_gemm_1d2d_impl",
+       "r_with_residual": -0.172,
+       "mean_activity": 0.0369
+      },
+      {
+       "kernel": "flash_fwd_splitkv_mla_fp8_sparse_kernel",
+       "r_with_residual": -0.17,
+       "mean_activity": 0.0054
+      },
+      {
+       "kernel": "per_token_group_quant_8bit_kernel",
+       "r_with_residual": -0.143,
+       "mean_activity": 0.0144
+      },
+      {
+       "kernel": "kernel_cutlass_kernel_vllmmodelsdeepseek_v4nvidiaopssparse_attn_compress_cutedslSparseAttnCompressC128Block8Kernel_object_at__tensorptrf32gmemalign16o1024i64div16i64div161_tensorptri32gme_0",
+       "r_with_residual": -0.143,
+       "mean_activity": 0.0022
+      },
+      {
+       "kernel": "vectorized_elementwise_kernel",
+       "r_with_residual": -0.137,
+       "mean_activity": 0.0026
+      },
+      {
+       "kernel": "mhc_pre_big_fuse_with_norm_tilelang_kernel",
+       "r_with_residual": -0.124,
+       "mean_activity": 0.0087
+      }
+     ]
+    },
+    "pf_steady": {
+     "mean_residual_w": 1.4,
+     "sd_residual_w": 29.6,
+     "top_correlates": [
+      {
+       "kernel": "Marlin",
+       "r_with_residual": -0.318,
+       "mean_activity": 0.2141
+      },
+      {
+       "kernel": "fusedDeepseekV4QNormRopeKVRopeQuantInsertKernelReducedGrid",
+       "r_with_residual": -0.238,
+       "mean_activity": 0.0097
+      },
+      {
+       "kernel": "ncclDevKernel_AllReduce_Sum_bf16_RING_LL",
+       "r_with_residual": 0.224,
+       "mean_activity": 0.5531
+      },
+      {
+       "kernel": "sparse_attn_fwd_kernel",
+       "r_with_residual": -0.209,
+       "mean_activity": 0.0574
+      },
+      {
+       "kernel": "sm90_fp8_gemm_1d2d_impl",
+       "r_with_residual": -0.203,
+       "mean_activity": 0.0366
+      },
+      {
+       "kernel": "per_token_group_quant_8bit_kernel",
+       "r_with_residual": -0.166,
+       "mean_activity": 0.0168
+      },
+      {
+       "kernel": "nvjet_sm90_tss_256x128_64x4_1x2_h_bz_coopA_TNT",
+       "r_with_residual": -0.145,
+       "mean_activity": 0.0122
+      },
+      {
+       "kernel": "rest",
+       "r_with_residual": -0.13,
+       "mean_activity": 0.022
+      }
+     ]
+    },
+    "dec_steady": {
+     "mean_residual_w": -4.6,
+     "sd_residual_w": 19.7,
+     "top_correlates": [
+      {
+       "kernel": "vectorized_elementwise_kernel",
+       "r_with_residual": -0.143,
+       "mean_activity": 0.0041
+      },
+      {
+       "kernel": "mhc_post_tilelang_kernel",
+       "r_with_residual": -0.123,
+       "mean_activity": 0.0162
+      },
+      {
+       "kernel": "Marlin",
+       "r_with_residual": -0.113,
+       "mean_activity": 0.3879
+      },
+      {
+       "kernel": "sm90_tf32_hc_prenorm_gemm_impl",
+       "r_with_residual": -0.113,
+       "mean_activity": 0.0119
+      },
+      {
+       "kernel": "mhc_pre_big_fuse_with_norm_tilelang_kernel",
+       "r_with_residual": -0.109,
+       "mean_activity": 0.0136
+      },
+      {
+       "kernel": "ncclDevKernel_AllReduce_Sum_bf16_RING_LL",
+       "r_with_residual": -0.107,
+       "mean_activity": 0.3655
+      },
+      {
+       "kernel": "ncclDevKernel_AllGather_RING_LL",
+       "r_with_residual": 0.105,
+       "mean_activity": 0.0116
+      },
+      {
+       "kernel": "moe_sum_vec_kernel",
+       "r_with_residual": -0.088,
+       "mean_activity": 0.0048
+      }
+     ]
+    },
+    "idle": {
+     "mean_residual_w": 0.4,
+     "sd_residual_w": 5.2,
+     "top_correlates": []
+    }
+   }
+  },
+  "unanchored busy-basis, intercept pinned at 99 W": {
+   "basis": "busy",
+   "idle_pinned_w": 99.1,
+   "anchored": [],
+   "weights_w": {
+    "ncclDevKernel_AllReduce_Sum_bf16_RING_LL": 92.80220511429867,
+    "Marlin": 209.61754013628672,
+    "sparse_attn_fwd_kernel": 456.4960807366962,
+    "sm90_fp8_gemm_1d2d_impl": 0.0,
+    "mhc_post_tilelang_kernel": 0.0,
+    "per_token_group_quant_8bit_kernel": 1521.619263343487,
+    "mhc_pre_big_fuse_with_norm_tilelang_kernel": 0.0,
+    "nvjet_sm90_tss_256x128_64x4_1x2_h_bz_coopA_TNT": 69.96835919546159,
+    "sm90_tf32_hc_prenorm_gemm_impl": 1465.267281633935,
+    "fusedDeepseekV4QNormRopeKVRopeQuantInsertKernelReducedGrid": 0.0,
+    "moe_sum_vec_kernel": 1811.059362979059,
+    "_fused_inv_rope_fp8_quant_per_head": 862.1005867366737,
+    "vectorized_elementwise_kernel": 0.0,
+    "kernel_cutlass_kernel_vllmmodelsdeepseek_v4nvidiaopssparse_attn_compress_cutedslSparseAttnCompressC128Block8Kernel_object_at__tensorptrf32gmemalign16o1024i64div16i64div161_tensorptri32gme_0": 1308.9225050900823,
+    "flash_fwd_splitkv_mla_fp8_sparse_kernel": 0.0,
+    "ncclDevKernel_AllGather_RING_LL": 272.86413163372237,
+    "nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_NNT": 0.0,
+    "nvjet_sm90_tst_64x32_64x16_1x2_h_bz_NNT": 0.0,
+    "flash_fwd_kernel": 0.0,
+    "rest": 0.0
+   },
+   "free_kernels": [
+    "ncclDevKernel_AllReduce_Sum_bf16_RING_LL",
+    "Marlin",
+    "sparse_attn_fwd_kernel",
+    "sm90_fp8_gemm_1d2d_impl",
+    "mhc_post_tilelang_kernel",
+    "per_token_group_quant_8bit_kernel",
+    "mhc_pre_big_fuse_with_norm_tilelang_kernel",
+    "nvjet_sm90_tss_256x128_64x4_1x2_h_bz_coopA_TNT",
+    "sm90_tf32_hc_prenorm_gemm_impl",
+    "fusedDeepseekV4QNormRopeKVRopeQuantInsertKernelReducedGrid",
+    "moe_sum_vec_kernel",
+    "_fused_inv_rope_fp8_quant_per_head",
+    "vectorized_elementwise_kernel",
+    "kernel_cutlass_kernel_vllmmodelsdeepseek_v4nvidiaopssparse_attn_compress_cutedslSparseAttnCompressC128Block8Kernel_object_at__tensorptrf32gmemalign16o1024i64div16i64div161_tensorptri32gme_0",
+    "flash_fwd_splitkv_mla_fp8_sparse_kernel",
+    "ncclDevKernel_AllGather_RING_LL",
+    "nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_NNT",
+    "nvjet_sm90_tst_64x32_64x16_1x2_h_bz_NNT",
+    "flash_fwd_kernel",
+    "rest"
+   ],
+   "idle_w": [
+    99.1,
+    99.1,
+    99.1,
+    99.1,
+    99.1,
+    99.1,
+    99.1,
+    99.1
+   ],
+   "n_rows": 13624,
+   "windows": {
+    "pf_burst4": {
+     "kind": "fit",
+     "mean_r": 0.97375,
+     "mean_mae_w": 13.7625,
+     "mean_bias_w": -0.795536615297414,
+     "mean_energy_ratio": 0.9966249999999999,
+     "mean_sd_ratio": 0.9725,
+     "measured_mean_w": 207.2288444232936,
+     "measured_sd_w": 97.63721645473498,
+     "per_gpu": {
+      "0": {
+       "r": 0.968,
+       "mae_w": 14.3,
+       "energy_ratio": 0.986,
+       "sd_ratio": 0.97
+      },
+      "1": {
+       "r": 0.977,
+       "mae_w": 13.4,
+       "energy_ratio": 0.978,
+       "sd_ratio": 0.94
+      },
+      "2": {
+       "r": 0.974,
+       "mae_w": 14.6,
+       "energy_ratio": 0.964,
+       "sd_ratio": 0.92
+      },
+      "3": {
+       "r": 0.974,
+       "mae_w": 13.9,
+       "energy_ratio": 0.977,
+       "sd_ratio": 0.95
+      },
+      "4": {
+       "r": 0.974,
+       "mae_w": 12.9,
+       "energy_ratio": 1.011,
+       "sd_ratio": 1.0
+      },
+      "5": {
+       "r": 0.973,
+       "mae_w": 13.5,
+       "energy_ratio": 1.009,
+       "sd_ratio": 0.98
+      },
+      "6": {
+       "r": 0.977,
+       "mae_w": 13.3,
+       "energy_ratio": 1.018,
+       "sd_ratio": 1.0
+      },
+      "7": {
+       "r": 0.973,
+       "mae_w": 14.2,
+       "energy_ratio": 1.03,
+       "sd_ratio": 1.02
+      }
+     }
+    },
+    "dec_burst4": {
+     "kind": "fit",
+     "mean_r": 0.975,
+     "mean_mae_w": 12.7375,
+     "mean_bias_w": -0.11823690041605521,
+     "mean_energy_ratio": 1.0,
+     "mean_sd_ratio": 0.98875,
+     "measured_mean_w": 212.17237452968547,
+     "measured_sd_w": 98.20874412058876,
+     "per_gpu": {
+      "0": {
+       "r": 0.982,
+       "mae_w": 10.9,
+       "energy_ratio": 0.983,
+       "sd_ratio": 0.98
+      },
+      "1": {
+       "r": 0.977,
+       "mae_w": 12.8,
+       "energy_ratio": 0.974,
+       "sd_ratio": 0.95
+      },
+      "2": {
+       "r": 0.975,
+       "mae_w": 13.3,
+       "energy_ratio": 0.975,
+       "sd_ratio": 0.95
+      },
+      "3": {
+       "r": 0.976,
+       "mae_w": 13.5,
+       "energy_ratio": 0.976,
+       "sd_ratio": 0.96
+      },
+      "4": {
+       "r": 0.975,
+       "mae_w": 12.1,
+       "energy_ratio": 1.016,
+       "sd_ratio": 1.02
+      },
+      "5": {
+       "r": 0.971,
+       "mae_w": 13.5,
+       "energy_ratio": 1.016,
+       "sd_ratio": 0.99
+      },
+      "6": {
+       "r": 0.976,
+       "mae_w": 11.5,
+       "energy_ratio": 1.021,
+       "sd_ratio": 1.02
+      },
+      "7": {
+       "r": 0.968,
+       "mae_w": 14.3,
+       "energy_ratio": 1.039,
+       "sd_ratio": 1.04
+      }
+     }
+    },
+    "pf_steady": {
+     "kind": "HOLDOUT",
+     "mean_r": 0.1395,
+     "mean_mae_w": 22.0625,
+     "mean_bias_w": -1.3065716300230563,
+     "mean_energy_ratio": 0.996125,
+     "mean_sd_ratio": 0.39,
+     "measured_mean_w": 291.5739389698621,
+     "measured_sd_w": 26.984023960051708,
+     "per_gpu": {
+      "0": {
+       "r": 0.146,
+       "mae_w": 21.8,
+       "energy_ratio": 0.99,
+       "sd_ratio": 0.38
+      },
+      "1": {
+       "r": 0.19,
+       "mae_w": 22.8,
+       "energy_ratio": 0.974,
+       "sd_ratio": 0.38
+      },
+      "2": {
+       "r": 0.12,
+       "mae_w": 24.0,
+       "energy_ratio": 0.958,
+       "sd_ratio": 0.38
+      },
+      "3": {
+       "r": 0.171,
+       "mae_w": 22.7,
+       "energy_ratio": 0.977,
+       "sd_ratio": 0.37
+      },
+      "4": {
+       "r": 0.101,
+       "mae_w": 21.6,
+       "energy_ratio": 1.012,
+       "sd_ratio": 0.39
+      },
+      "5": {
+       "r": 0.078,
+       "mae_w": 21.6,
+       "energy_ratio": 1.007,
+       "sd_ratio": 0.39
+      },
+      "6": {
+       "r": 0.197,
+       "mae_w": 20.1,
+       "energy_ratio": 1.018,
+       "sd_ratio": 0.42
+      },
+      "7": {
+       "r": 0.113,
+       "mae_w": 21.9,
+       "energy_ratio": 1.033,
+       "sd_ratio": 0.41
+      }
+     }
+    },
+    "dec_steady": {
+     "kind": "HOLDOUT",
+     "mean_r": 0.9165000000000001,
+     "mean_mae_w": 16.6625,
+     "mean_bias_w": -8.82197318264965,
+     "mean_energy_ratio": 0.972375,
+     "mean_sd_ratio": 0.85,
+     "measured_mean_w": 313.3380923110929,
+     "measured_sd_w": 50.02371145473252,
+     "per_gpu": {
+      "0": {
+       "r": 0.937,
+       "mae_w": 15.6,
+       "energy_ratio": 0.963,
+       "sd_ratio": 0.95
+      },
+      "1": {
+       "r": 0.925,
+       "mae_w": 23.4,
+       "energy_ratio": 0.943,
+       "sd_ratio": 0.85
+      },
+      "2": {
+       "r": 0.916,
+       "mae_w": 23.8,
+       "energy_ratio": 0.94,
+       "sd_ratio": 0.81
+      },
+      "3": {
+       "r": 0.92,
+       "mae_w": 19.1,
+       "energy_ratio": 0.96,
+       "sd_ratio": 0.82
+      },
+      "4": {
+       "r": 0.914,
+       "mae_w": 12.6,
+       "energy_ratio": 0.995,
+       "sd_ratio": 0.85
+      },
+      "5": {
+       "r": 0.907,
+       "mae_w": 15.0,
+       "energy_ratio": 0.984,
+       "sd_ratio": 0.81
+      },
+      "6": {
+       "r": 0.909,
+       "mae_w": 12.8,
+       "energy_ratio": 0.992,
+       "sd_ratio": 0.85
+      },
+      "7": {
+       "r": 0.904,
+       "mae_w": 11.0,
+       "energy_ratio": 1.002,
+       "sd_ratio": 0.86
+      }
+     }
+    },
+    "idle": {
+     "kind": "HOLDOUT",
+     "mean_r": NaN,
+     "mean_mae_w": 2.475,
+     "mean_bias_w": -0.3704649320399105,
+     "mean_energy_ratio": 0.996375,
+     "mean_sd_ratio": 0.0,
+     "measured_mean_w": 99.4704649320399,
+     "measured_sd_w": 5.199556644556053,
+     "per_gpu": {
+      "0": {
+       "r": null,
+       "mae_w": 2.7,
+       "energy_ratio": 0.979,
+       "sd_ratio": 0.0
+      },
+      "1": {
+       "r": null,
+       "mae_w": 2.5,
+       "energy_ratio": 0.994,
+       "sd_ratio": 0.0
+      },
+      "2": {
+       "r": null,
+       "mae_w": 2.3,
+       "energy_ratio": 0.988,
+       "sd_ratio": 0.0
+      },
+      "3": {
+       "r": null,
+       "mae_w": 2.7,
+       "energy_ratio": 0.979,
+       "sd_ratio": 0.0
+      },
+      "4": {
+       "r": null,
+       "mae_w": 2.2,
+       "energy_ratio": 0.992,
+       "sd_ratio": 0.0
+      },
+      "5": {
+       "r": null,
+       "mae_w": 2.5,
+       "energy_ratio": 1.019,
+       "sd_ratio": 0.0
+      },
+      "6": {
+       "r": null,
+       "mae_w": 2.5,
+       "energy_ratio": 1.009,
+       "sd_ratio": 0.0
+      },
+      "7": {
+       "r": null,
+       "mae_w": 2.4,
+       "energy_ratio": 1.011,
+       "sd_ratio": 0.0
+      }
+     }
+    }
+   },
+   "residual_structure": {
+    "pf_burst4": {
+     "mean_residual_w": 0.8,
+     "sd_residual_w": 22.9,
+     "top_correlates": [
+      {
+       "kernel": "ncclDevKernel_AllReduce_Sum_bf16_RING_LL",
+       "r_with_residual": 0.026,
+       "mean_activity": 0.3108
+      },
+      {
+       "kernel": "sparse_attn_fwd_kernel",
+       "r_with_residual": -0.024,
+       "mean_activity": 0.0322
+      },
+      {
+       "kernel": "kernel_cutlass_kernel_vllmmodelsdeepseek_v4nvidiaopssparse_attn_compress_cutedslSparseAttnCompressC128Block8Kernel_object_at__tensorptrf32gmemalign16o1024i64div16i64div161_tensorptri32gme_0",
+       "r_with_residual": 0.012,
+       "mean_activity": 0.0018
+      },
+      {
+       "kernel": "nvjet_sm90_tss_256x128_64x4_1x2_h_bz_coopA_TNT",
+       "r_with_residual": -0.01,
+       "mean_activity": 0.0069
+      },
+      {
+       "kernel": "fusedDeepseekV4QNormRopeKVRopeQuantInsertKernelReducedGrid",
+       "r_with_residual": -0.01,
+       "mean_activity": 0.0054
+      },
+      {
+       "kernel": "mhc_pre_big_fuse_with_norm_tilelang_kernel",
+       "r_with_residual": -0.008,
+       "mean_activity": 0.0084
+      },
+      {
+       "kernel": "_fused_inv_rope_fp8_quant_per_head",
+       "r_with_residual": -0.006,
+       "mean_activity": 0.0042
+      },
+      {
+       "kernel": "sm90_fp8_gemm_1d2d_impl",
+       "r_with_residual": -0.004,
+       "mean_activity": 0.0206
+      }
+     ]
+    },
+    "dec_burst4": {
+     "mean_residual_w": 0.1,
+     "sd_residual_w": 22.5,
+     "top_correlates": [
+      {
+       "kernel": "ncclDevKernel_AllReduce_Sum_bf16_RING_LL",
+       "r_with_residual": -0.088,
+       "mean_activity": 0.2853
+      },
+      {
+       "kernel": "mhc_pre_big_fuse_with_norm_tilelang_kernel",
+       "r_with_residual": -0.065,
+       "mean_activity": 0.0087
+      },
+      {
+       "kernel": "vectorized_elementwise_kernel",
+       "r_with_residual": -0.056,
+       "mean_activity": 0.0026
+      },
+      {
+       "kernel": "kernel_cutlass_kernel_vllmmodelsdeepseek_v4nvidiaopssparse_attn_compress_cutedslSparseAttnCompressC128Block8Kernel_object_at__tensorptrf32gmemalign16o1024i64div16i64div161_tensorptri32gme_0",
+       "r_with_residual": -0.056,
+       "mean_activity": 0.0022
+      },
+      {
+       "kernel": "mhc_post_tilelang_kernel",
+       "r_with_residual": -0.055,
+       "mean_activity": 0.012
+      },
+      {
+       "kernel": "moe_sum_vec_kernel",
+       "r_with_residual": -0.05,
+       "mean_activity": 0.004
+      },
+      {
+       "kernel": "_fused_inv_rope_fp8_quant_per_head",
+       "r_with_residual": -0.047,
+       "mean_activity": 0.0034
+      },
+      {
+       "kernel": "sm90_tf32_hc_prenorm_gemm_impl",
+       "r_with_residual": -0.046,
+       "mean_activity": 0.007
+      }
+     ]
+    },
+    "pf_steady": {
+     "mean_residual_w": 1.3,
+     "sd_residual_w": 27.5,
+     "top_correlates": [
+      {
+       "kernel": "sm90_fp8_gemm_1d2d_impl",
+       "r_with_residual": -0.169,
+       "mean_activity": 0.0366
+      },
+      {
+       "kernel": "sparse_attn_fwd_kernel",
+       "r_with_residual": -0.16,
+       "mean_activity": 0.0574
+      },
+      {
+       "kernel": "per_token_group_quant_8bit_kernel",
+       "r_with_residual": -0.16,
+       "mean_activity": 0.0168
+      },
+      {
+       "kernel": "fusedDeepseekV4QNormRopeKVRopeQuantInsertKernelReducedGrid",
+       "r_with_residual": -0.154,
+       "mean_activity": 0.0097
+      },
+      {
+       "kernel": "_fused_inv_rope_fp8_quant_per_head",
+       "r_with_residual": -0.128,
+       "mean_activity": 0.0074
+      },
+      {
+       "kernel": "Marlin",
+       "r_with_residual": -0.12,
+       "mean_activity": 0.2141
+      },
+      {
+       "kernel": "mhc_pre_big_fuse_with_norm_tilelang_kernel",
+       "r_with_residual": -0.113,
+       "mean_activity": 0.0149
+      },
+      {
+       "kernel": "nvjet_sm90_tss_256x128_64x4_1x2_h_bz_coopA_TNT",
+       "r_with_residual": -0.111,
+       "mean_activity": 0.0122
+      }
+     ]
+    },
+    "dec_steady": {
+     "mean_residual_w": 8.8,
+     "sd_residual_w": 21.4,
+     "top_correlates": [
+      {
+       "kernel": "ncclDevKernel_AllReduce_Sum_bf16_RING_LL",
+       "r_with_residual": -0.367,
+       "mean_activity": 0.3655
+      },
+      {
+       "kernel": "flash_fwd_splitkv_mla_fp8_sparse_kernel",
+       "r_with_residual": 0.331,
+       "mean_activity": 0.0204
+      },
+      {
+       "kernel": "rest",
+       "r_with_residual": 0.293,
+       "mean_activity": 0.0959
+      },
+      {
+       "kernel": "Marlin",
+       "r_with_residual": 0.284,
+       "mean_activity": 0.3879
+      },
+      {
+       "kernel": "sm90_fp8_gemm_1d2d_impl",
+       "r_with_residual": 0.278,
+       "mean_activity": 0.0907
+      },
+      {
+       "kernel": "per_token_group_quant_8bit_kernel",
+       "r_with_residual": 0.269,
+       "mean_activity": 0.0333
+      },
+      {
+       "kernel": "sparse_attn_fwd_kernel",
+       "r_with_residual": -0.257,
+       "mean_activity": 0.0036
+      },
+      {
+       "kernel": "ncclDevKernel_AllGather_RING_LL",
+       "r_with_residual": 0.24,
+       "mean_activity": 0.0116
+      }
+     ]
+    },
+    "idle": {
+     "mean_residual_w": 0.4,
+     "sd_residual_w": 5.2,
+     "top_correlates": []
+    }
+   }
+  }
+ }
+}
