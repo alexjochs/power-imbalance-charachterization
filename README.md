@@ -55,3 +55,20 @@ in each script's docstring or `-h`. Rough order:
 
 The raw traces behind the paper (7.1 GB) are available on request; please open
 an issue.
+
+## Citation
+
+If you use this work, please cite our paper:
+
+```bibtex
+@inproceedings{ochs2027pisa,
+  title     = {{PISA}: Power Imbalance Characterization for a Voltage-Stacked Architecture},
+  author    = {Ochs, Alex and Yoo, Sangmin},
+  booktitle = {Proceedings of the Design, Automation \& Test in Europe Conference (DATE)},
+  year      = {2027},
+  address   = {Dresden, Germany},
+  pages     = {TODO},
+  publisher = {IEEE},
+  doi       = {TODO}
+}
+```
